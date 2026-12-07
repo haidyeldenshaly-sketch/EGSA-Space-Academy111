@@ -1,0 +1,1 @@
+node_modules/echo .envecho .env.*echo !.env.exampleecho dist/echo build/echo coverage/echo EGSA_DEMO_CREDENTIALS.jsonecho EGSA_LOGIN_CREDENTIALS.txtecho EGSA_TEST_ACCOUNTS.md

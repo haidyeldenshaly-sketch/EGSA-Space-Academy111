@@ -1,0 +1,287 @@
+/* ========================================================
+   Egyptian Space Agency Academy — Admin Gateway Styling
+   ======================================================== */
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Institutional Gateway Header */
+.heroBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: var(--esa-radius-md, 8px);
+  padding: 1.35rem 1.65rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  flex-wrap: wrap;
+}
+
+.heroLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.heroLogo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+
+.agencyBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+.heroTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.heroSubtitle {
+  font-size: 0.85rem;
+  color: #526773;
+  margin: 0.25rem 0 0;
+  line-height: 1.4;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .heroBanner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroActions {
+    width: 100%;
+  }
+
+  .heroActions button {
+    width: 100%;
+  }
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: var(--esa-radius-md, 8px);
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  transition: all 180ms ease;
+  position: relative;
+}
+
+.panel:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.preUniAccent {
+  border-top: 3.5px solid #1e7c85;
+}
+
+.uniAccent {
+  border-top: 3.5px solid #d4b87c;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--esa-radius-sm, 6px);
+  background: #f8fafc;
+  color: #3a6985;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.preUniAccent .iconWrap {
+  background: #e6f6f8;
+  color: #1e7c85;
+  border-color: #b3e6ec;
+}
+
+.uniAccent .iconWrap {
+  background: #fdf8ec;
+  color: #8a671a;
+  border-color: #f2dfa8;
+}
+
+.titleArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.divisionTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.educationBadge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.preUniAccent .educationBadge {
+  background: #e6f6f8;
+  color: #0e6973;
+  border-color: #b3e6ec;
+}
+
+.uniAccent .educationBadge {
+  background: #fdf8ec;
+  color: #855f15;
+  border-color: #f2dfa8;
+}
+
+.divisionDesc {
+  font-size: 0.85rem;
+  color: #526773;
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+}
+
+/* Compact Metrics Grid */
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--esa-radius-sm, 6px);
+  padding: 0.85rem 0.5rem;
+  margin-bottom: 1.35rem;
+}
+
+@media (max-width: 576px) {
+  .metricsRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+.metricItem {
+  text-align: center;
+  padding: 0.15rem 0.25rem;
+}
+
+.metricLabel {
+  display: block;
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.metricValue {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.panelFooter {
+  margin-top: auto;
+}
+
+.entryButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #3a6985;
+  color: #ffffff;
+  border: 1px solid #3a6985;
+  border-radius: var(--esa-radius-sm, 6px);
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.entryButton:hover {
+  background: #2e546b;
+  border-color: #2e546b;
+  box-shadow: 0 2px 8px rgba(58, 105, 133, 0.28);
+}
+
+.entryButton:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 2px;
+}

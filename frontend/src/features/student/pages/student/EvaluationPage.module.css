@@ -1,0 +1,540 @@
+/* =========================================================================
+   EGSA Space Academy — Student "My Evaluation" Page
+   Institutional academic aesthetic using existing Student Portal tokens.
+   ========================================================================= */
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+/* 1. Compact Page Header */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border, #DCE5EA);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-black, #172B36);
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #526773);
+  margin: 0;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  background: var(--color-surface-subtle, #EDF2F5);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-md, 8px);
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.viewBtn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted, #526773);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.viewBtn:hover {
+  color: var(--color-black, #172B36);
+}
+
+.viewBtnActive {
+  background: var(--color-surface, #FFFFFF);
+  color: var(--color-black, #172B36);
+  box-shadow: var(--shadow-sm);
+}
+
+.surveyBadge {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-dark, #8A671A);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.08rem 0.45rem;
+  border-radius: var(--radius-pill, 9999px);
+}
+
+/* 2. Academic Performance Overview (Max 3 Compact Summary Cards) */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.summaryCard {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.summaryCardPrimary {
+  border-inline-start: 4px solid var(--color-primary, #3A6985);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle, #6E828E);
+}
+
+.cardIcon {
+  color: var(--color-primary, #3A6985);
+  font-size: 0.95rem;
+}
+
+.primaryScoreRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.primaryScoreValue {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-black, #172B36);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statValue {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-black, #172B36);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardFoot {
+  font-size: 0.78rem;
+  color: var(--color-text-muted, #526773);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--color-surface-subtle, #EDF2F5);
+  overflow: hidden;
+  margin-top: 0.2rem;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--color-secondary, #1E7C85);
+}
+
+/* 3. Evaluation List Container & Compact Search/Filter Bar */
+.listPanel {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.filterBar {
+  padding: 0.85rem 1.25rem;
+  background: var(--color-background, #F4F7F9);
+  border-bottom: 1px solid var(--color-border, #DCE5EA);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filterControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.searchIcon {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle, #6E828E);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-inline-start: 2.1rem !important;
+  font-size: 0.86rem !important;
+  border-radius: var(--radius-md, 8px) !important;
+  border-color: var(--color-border, #DCE5EA) !important;
+}
+
+.filterSelect {
+  min-width: 155px;
+  width: auto !important;
+  font-size: 0.86rem !important;
+  border-radius: var(--radius-md, 8px) !important;
+  border-color: var(--color-border, #DCE5EA) !important;
+}
+
+.resultsCount {
+  font-size: 0.78rem;
+  color: var(--color-text-subtle, #6E828E);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Structured Evaluation List */
+.listHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.35fr) 125px 120px 115px 115px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid var(--color-border, #DCE5EA);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle, #6E828E);
+}
+
+.evalList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.evalRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.35fr) 125px 120px 115px 115px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--color-border-subtle, #EDF2F5);
+  transition: background-color var(--transition-fast, 150ms);
+}
+
+.evalRow:last-child {
+  border-bottom: none;
+}
+
+.evalRow:hover {
+  background: #F8FAFC;
+}
+
+.itemName {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-black, #172B36);
+  line-height: 1.35;
+}
+
+.itemType {
+  font-size: 0.76rem;
+  color: var(--color-text-subtle, #6E828E);
+  margin-top: 0.12rem;
+}
+
+.courseText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-main, #172B36);
+}
+
+.dateText {
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #526773);
+}
+
+.scoreMain {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-black, #172B36);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreSub {
+  font-size: 0.74rem;
+  color: var(--color-text-subtle, #6E828E);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill, 9999px);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusEvaluated {
+  background: var(--color-success-subtle, rgba(30, 124, 133, 0.12));
+  color: var(--color-secondary-dark, #165D64);
+}
+
+.statusPending {
+  background: var(--color-warning-subtle, rgba(212, 184, 124, 0.2));
+  color: var(--color-warning, #8A671A);
+}
+
+.statusNotSubmitted {
+  background: var(--color-surface-subtle, #EDF2F5);
+  color: var(--color-text-muted, #526773);
+}
+
+.detailBtn {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+/* 4. Evaluation Details Modal */
+.detailHeader {
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--color-border, #DCE5EA);
+  background: var(--color-surface, #FFFFFF);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.detailEyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-secondary, #1E7C85);
+}
+
+.scoreSummaryBar {
+  background: var(--color-background, #F4F7F9);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.scoreBig {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-black, #172B36);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.feedbackBox {
+  background: #F4FAFA;
+  border: 1px solid #C6E1E4;
+  border-inline-start: 4px solid var(--color-secondary, #1E7C85);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.05rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.feedbackTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-secondary-dark, #165D64);
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.feedbackBody {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--color-black, #172B36);
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.infoBox {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1rem 1.15rem;
+}
+
+.infoBoxTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-subtle, #6E828E);
+  margin-bottom: 0.65rem;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.metaLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-subtle, #6E828E);
+}
+
+.metaValue {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--color-black, #172B36);
+}
+
+/* Preserved Course & Agency Surveys */
+.surveyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.surveyCard {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.surveyStepRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-background, #F4F7F9);
+  border: 1px solid var(--color-border, #DCE5EA);
+  border-radius: var(--radius-md, 8px);
+}
+
+.surveyStepDone {
+  background: #F2F9F9;
+  border-color: #B9DEE1;
+}
+
+.starRatingGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.starBtn {
+  background: none;
+  border: none;
+  padding: 0.2rem;
+  cursor: pointer;
+  color: #CBD5E1;
+  font-size: 1.25rem;
+}
+
+.starFilled {
+  color: #D97706;
+}
+
+.ratingValueBadge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--color-surface-subtle, #EDF2F5);
+  color: var(--color-black, #172B36);
+  margin-inline-start: 0.4rem;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 992px) {
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+  .listHeader {
+    display: none;
+  }
+  .evalRow {
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem 1rem;
+  }
+  .colCourse,
+  .colDate {
+    grid-column: 1 / -1;
+  }
+  .surveyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .evalRow {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .detailBtn {
+    width: 100%;
+  }
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+}

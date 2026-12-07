@@ -1,0 +1,580 @@
+/* ========================================================
+   Egyptian Space Agency Academy — Institutional Admin Header
+   Clean Institutional Light Navigation Theme
+   ======================================================== */
+
+.navHeader {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #ffffff;
+  border-bottom: 1px solid #dce5ea;
+  box-shadow: 0 1px 3px rgba(19, 36, 48, 0.04);
+  width: 100%;
+}
+
+.nav {
+  height: 56px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* -------------------------------------------------------------
+   Left Area: Toggles & Operational Breadcrumbs
+   ------------------------------------------------------------- */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.mobileToggle {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #dce5ea;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 0.95rem;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 140ms ease;
+  flex-shrink: 0;
+}
+
+.mobileToggle:hover {
+  background: #edf5fa;
+  border-color: #3a6985;
+  color: #1e3a4c;
+}
+
+.mobileToggle:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+.desktopToggle {
+  display: inline-flex;
+  background: #f8fafc;
+  border: 1px solid #dce5ea;
+  border-radius: 6px;
+  color: #526773;
+  font-size: 0.85rem;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 140ms ease;
+  flex-shrink: 0;
+}
+
+.desktopToggle:hover {
+  background: #edf5fa;
+  border-color: #3a6985;
+  color: #172b36;
+}
+
+.desktopToggle:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+/* Operational Breadcrumbs */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.crumbLink {
+  color: #526773;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 130ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.crumbLink:hover {
+  color: #172b36;
+}
+
+.crumbLink:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+.crumbSeparator {
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+.crumbBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.crumbBadgePreUni {
+  background: #e6f6f8;
+  color: #0e6973;
+  border: 1px solid #b3e6ec;
+}
+
+.crumbBadgeUni {
+  background: #fdf8ec;
+  color: #855f15;
+  border: 1px solid #f2dfa8;
+}
+
+.crumbBadgeGateway {
+  background: #edf5fa;
+  color: #24526d;
+  border: 1px solid #c8e0f0;
+}
+
+.crumbCurrent {
+  color: #0f172a;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------------------------------------------------------------
+   Right Area: Workspace Switcher, Notifications & Profile
+   ------------------------------------------------------------- */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Division Workspace Switcher */
+.workspaceIndicatorWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.workspaceLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.workspaceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: 6px;
+  padding: 0.32rem 0.65rem;
+  color: #172b36;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms ease;
+  white-space: nowrap;
+}
+
+.workspaceBtn:hover {
+  background: #f8fafc;
+  border-color: #3a6985;
+  color: #172b36;
+}
+
+.workspaceBtn:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+.workspaceBtnActive {
+  background: #edf5fa;
+  border-color: #3a6985;
+  color: #1b3e55;
+  box-shadow: 0 0 0 1px rgba(58, 105, 133, 0.2);
+}
+
+.workspaceIcon {
+  color: #1e7c85;
+  font-size: 0.82rem;
+}
+
+.workspaceName {
+  font-size: 0.78rem;
+}
+
+.workspaceChevron {
+  font-size: 0.6rem;
+  color: #64748b;
+  transition: transform 180ms ease;
+}
+
+.workspaceChevronOpen {
+  transform: rotate(180deg);
+  color: #3a6985;
+}
+
+.workspaceStatic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #f8fafc;
+  border: 1px solid #dce5ea;
+  border-radius: 6px;
+  padding: 0.32rem 0.65rem;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workspaceStaticGateway {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #edf5fa;
+  border: 1px solid #c8e0f0;
+  border-radius: 6px;
+  padding: 0.32rem 0.65rem;
+  color: #24526d;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Division Dropdown Menu */
+.workspaceDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  width: 290px;
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(19, 36, 48, 0.12);
+  padding: 0.45rem;
+  z-index: 1060;
+  animation: fadeInDropdown 140ms ease-out;
+}
+
+@keyframes fadeInDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownHeader {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.55rem 0.35rem;
+}
+
+.dropdownOption {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.65rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #334155;
+  cursor: pointer;
+  text-align: start;
+  transition: all 130ms ease;
+  margin-bottom: 0.2rem;
+}
+
+.dropdownOption:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.dropdownOption:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+.dropdownOptionActive {
+  background: #edf5fa;
+  border-color: #b8d9ee;
+  color: #1a415a;
+}
+
+.optionHeader {
+  display: flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.optionIcon {
+  color: #1e7c85;
+  width: 18px;
+  text-align: center;
+}
+
+.optionTitle {
+  font-weight: 600;
+}
+
+.optionDesc {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 0.15rem;
+  padding-inline-start: 1.6rem;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: #edf2f5;
+  margin: 0.35rem 0.25rem;
+}
+
+.dropdownOptionGateway {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.65rem;
+  background: #f8fafc;
+  border: 1px solid #dce5ea;
+  border-radius: 6px;
+  color: #334155;
+  cursor: pointer;
+  text-align: start;
+  transition: all 130ms ease;
+}
+
+.dropdownOptionGateway:hover {
+  background: #edf5fa;
+  border-color: #3a6985;
+  color: #172b36;
+}
+
+.dropdownOptionGateway:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+/* Notification Bell Wrapper */
+.bellWrap {
+  display: flex;
+  align-items: center;
+}
+
+/* -------------------------------------------------------------
+   Administrator Profile Account Menu
+   ------------------------------------------------------------- */
+.profileMenuWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profileBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: 20px;
+  padding: 0.22rem 0.65rem 0.22rem 0.25rem;
+  color: #172b36;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.profileBtn:hover {
+  background: #f8fafc;
+  border-color: #3a6985;
+}
+
+.profileBtn:focus-visible {
+  outline: 2px solid #3a6985;
+  outline-offset: 1px;
+}
+
+.profileBtnActive {
+  background: #edf5fa;
+  border-color: #3a6985;
+  box-shadow: 0 0 0 1px rgba(58, 105, 133, 0.25);
+}
+
+.profileAvatarIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1b3243 0%, #1e7c85 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(30, 124, 133, 0.4);
+  flex-shrink: 0;
+}
+
+.profileLabelName {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #172b36;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileChevron {
+  font-size: 0.62rem;
+  color: #64748b;
+  transition: transform 180ms ease;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+  color: #3a6985;
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  min-width: 240px;
+  background: #ffffff;
+  border: 1px solid #dce5ea;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(19, 36, 48, 0.12);
+  padding: 0.45rem;
+  z-index: 1060;
+  animation: fadeInDropdown 140ms ease-out;
+}
+
+.profileMenuHeader {
+  padding: 0.45rem 0.65rem 0.55rem;
+}
+
+.profileMenuName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileMenuRole {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.profileRoleBadge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #78530a;
+  background: #fdf3d8;
+  border: 1px solid #ecd59b;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.profileMenuEmail {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileLogoutItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0.48rem 0.65rem;
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition: all 130ms ease;
+}
+
+.profileLogoutItem:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.profileLogoutItem:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: -2px;
+}
+
+/* -------------------------------------------------------------
+   Responsive Breakpoints
+   ------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .mobileToggle {
+    display: flex;
+  }
+
+  .desktopToggle {
+    display: none;
+  }
+
+  .workspaceLabel {
+    display: none;
+  }
+
+  .profileLabelName {
+    display: none;
+  }
+
+  .breadcrumbs {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+import Modal from './Modal';
+import { useI18n } from '../../../../shared/i18n/I18nContext.jsx';
+
+export default function ConfirmModal({
+  isOpen = true,
+  onClose,
+  onConfirm,
+  title,
+  message,
+  confirmText,
+  cancelText,
+  confirmTone = 'danger',
+  loading = false,
+  icon = 'fa-triangle-exclamation',
+  // Support aliases used by components
+  confirmLabel,
+  confirmVariant,
+  isLoading,
+  onCancel,
+  error,
+}) {
+  const { tx } = useI18n();
+  const actualClose = onCancel || onClose;
+  const actualLoading = isLoading !== undefined ? isLoading : loading;
+  const actualConfirmText = confirmLabel || confirmText || tx('Confirm', 'تأكيد');
+  const actualCancelText = cancelText || tx('Cancel', 'إلغاء');
+  const actualTitle = title || tx('Confirm Action', 'تأكيد الإجراء');
+  const actualTone = confirmVariant || confirmTone;
+
+  const footer = (
+    <>
+      <button
+        type="button"
+        className="btn btn-outline-secondary btn-sm"
+        onClick={actualClose}
+        disabled={actualLoading}
+      >
+        {actualCancelText}
+      </button>
+      <button
+        type="button"
+        className={`btn btn-${actualTone} btn-sm`}
+        onClick={onConfirm}
+        disabled={actualLoading}
+      >
+        {actualLoading ? (
+          <>
+            <span className="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+            {tx('Processing...', 'جارٍ التنفيذ...')}
+          </>
+        ) : (
+          actualConfirmText
+        )}
+      </button>
+    </>
+  );
+
+  return (
+    <Modal isOpen={isOpen} onClose={actualClose} title={actualTitle} footer={footer} size="sm">
+      {error && (
+        <div className="alert alert-danger py-2 px-3 small mb-3" role="alert">
+          {error}
+        </div>
+      )}
+      <div className="d-flex align-items-start gap-3">
+        <div
+          className={`rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0 bg-${actualTone}-subtle text-${actualTone}`}
+          style={{ width: '42px', height: '42px' }}
+        >
+          <i className={`fa-solid ${icon}`} aria-hidden="true"></i>
+        </div>
+        <div className="text-secondary" style={{ fontSize: '0.95rem' }}>
+          {message}
+        </div>
+      </div>
+    </Modal>
+  );
+}

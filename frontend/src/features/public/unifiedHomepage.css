@@ -1,0 +1,921 @@
+/* ==========================================================================
+   EGSA Space Academy — Unified Homepage Stylesheet
+   Connecting Online Recorded Courses & Offline Hands-on Space Academy
+   Visual Identity: Deep Space Navy, Electric Cyan, Orbital Gold, Clean Surfaces
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Hero Enhancement & Telemetry Metrics Strip
+   -------------------------------------------------------------------------- */
+.hero-unified-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: #00E5FF;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-unified-tagline .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00E5FF;
+  box-shadow: 0 0 8px #00E5FF;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, #00C4DF 0%, #008BA3 100%);
+  color: #050E18 !important;
+  font-weight: 600;
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 196, 223, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-cyan:hover {
+  background: linear-gradient(135deg, #00E5FF 0%, #00A5C0 100%);
+  color: #020912 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 229, 255, 0.4);
+}
+
+.hero-telemetry-strip {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: var(--egsa-font-sans, 'Montserrat', sans-serif);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.telemetry-num .accent-cyan {
+  color: #00E5FF;
+}
+
+.telemetry-num .accent-gold {
+  color: #D4B87C;
+}
+
+.telemetry-label {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Dual Gateway Section (The Two Core Learning Experiences)
+   -------------------------------------------------------------------------- */
+.home-dual-gateway {
+  padding: 80px 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(14, 30, 56, 0.7) 0%, rgba(6, 17, 29, 0.98) 75%);
+  position: relative;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.section-header-centered {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 48px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-eyebrow.cyan { color: #00E5FF; }
+.section-eyebrow.gold { color: #D4B87C; }
+
+.section-title {
+  color: #FFFFFF;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: #CBD5E1;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.dual-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 32px;
+}
+
+.gateway-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(11, 23, 44, 0.85) 0%, rgba(7, 15, 30, 0.95) 100%);
+  border-radius: 12px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(12px);
+}
+
+.gateway-card.online {
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 229, 255, 0.15);
+}
+
+.gateway-card.online:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 229, 255, 0.12), inset 0 1px 0 rgba(0, 229, 255, 0.3);
+}
+
+.gateway-card.offline {
+  border: 1px solid rgba(212, 184, 124, 0.25);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(212, 184, 124, 0.15);
+}
+
+.gateway-card.offline:hover {
+  border-color: rgba(212, 184, 124, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(212, 184, 124, 0.12), inset 0 1px 0 rgba(212, 184, 124, 0.3);
+}
+
+.gateway-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.gateway-badge.online-badge {
+  background: rgba(0, 229, 255, 0.1);
+  color: #00E5FF;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.gateway-badge.offline-badge {
+  background: rgba(212, 184, 124, 0.1);
+  color: #D4B87C;
+  border: 1px solid rgba(212, 184, 124, 0.3);
+}
+
+.gateway-card-title {
+  color: #FFFFFF;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+
+.gateway-card-desc {
+  color: #CBD5E1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.gateway-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.gateway-features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #E2E8F0;
+  line-height: 1.45;
+}
+
+.gateway-features-list li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.gateway-card.online .gateway-features-list li svg {
+  color: #00E5FF;
+}
+
+.gateway-card.offline .gateway-features-list li svg {
+  color: #D4B87C;
+}
+
+.gateway-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.gateway-tag-pill {
+  font-size: 0.72rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94A3B8;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.gateway-cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Online Recorded Courses Section (Filterable Catalog & Certs)
+   -------------------------------------------------------------------------- */
+.home-recorded-section {
+  padding: 80px 0;
+  background: #06111D;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.recorded-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.recorded-filter-btn {
+  background: rgba(14, 28, 48, 0.7);
+  color: #94A3B8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.recorded-filter-btn:hover {
+  color: #FFFFFF;
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(14, 28, 48, 0.95);
+}
+
+.recorded-filter-btn.active {
+  background: rgba(0, 229, 255, 0.12);
+  color: #00E5FF;
+  border-color: #00E5FF;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+
+.recorded-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.recorded-course-card {
+  background: linear-gradient(180deg, rgba(13, 27, 47, 0.85) 0%, rgba(9, 19, 34, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recorded-course-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 255, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 16px rgba(0, 229, 255, 0.1);
+}
+
+.recorded-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.recorded-category-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #00E5FF;
+  background: rgba(0, 229, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.recorded-software-pill {
+  font-size: 0.7rem;
+  color: #D4B87C;
+  background: rgba(212, 184, 124, 0.08);
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.recorded-course-title {
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.recorded-course-desc {
+  color: #CBD5E1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+.recorded-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  margin-top: auto;
+}
+
+.recorded-duration-text {
+  font-size: 0.78rem;
+  color: #94A3B8;
+}
+
+.recorded-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #00E5FF;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.recorded-ext-link:hover {
+  color: #67E8F9;
+  transform: translateX(2px);
+}
+
+/* Certificate Tracks Spotlight */
+.certs-spotlight-box {
+  background: linear-gradient(135deg, rgba(14, 30, 56, 0.6) 0%, rgba(9, 20, 38, 0.8) 100%);
+  border: 1px solid rgba(212, 184, 124, 0.25);
+  border-radius: 12px;
+  padding: 36px 30px;
+  margin-top: 40px;
+}
+
+.certs-spotlight-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  background: rgba(6, 17, 29, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cert-card:hover {
+  border-color: rgba(212, 184, 124, 0.45);
+  transform: translateY(-2px);
+}
+
+.cert-code-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #D4B87C;
+  background: rgba(212, 184, 124, 0.1);
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.cert-card-title {
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.cert-card-desc {
+  color: #94A3B8;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.cert-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.cert-skill-pill {
+  font-size: 0.7rem;
+  background: rgba(148, 163, 184, 0.1);
+  color: #CBD5E1;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.cert-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #D4B87C;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.cert-action-link:hover {
+  color: #E8D3A7;
+  text-decoration: underline;
+}
+
+.recorded-bottom-cta {
+  background: rgba(11, 23, 44, 0.7);
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  padding: 24px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Offline Space Academy Programs (Cleanroom & Lab Training)
+   -------------------------------------------------------------------------- */
+.home-offline-section {
+  padding: 80px 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(13, 27, 47, 0.6) 0%, rgba(6, 17, 29, 0.98) 80%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.offline-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.offline-program-card {
+  background: linear-gradient(180deg, rgba(14, 28, 48, 0.8) 0%, rgba(8, 17, 30, 0.95) 100%);
+  border: 1px solid rgba(212, 184, 124, 0.2);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+.offline-program-card.featured-demo {
+  border-color: rgba(212, 184, 124, 0.55);
+  box-shadow: 0 0 24px rgba(212, 184, 124, 0.15);
+  background: linear-gradient(180deg, rgba(23, 38, 62, 0.85) 0%, rgba(10, 20, 36, 0.95) 100%);
+}
+
+.offline-program-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 184, 124, 0.6);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 184, 124, 0.12);
+}
+
+.offline-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.offline-badge-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.offline-badge-pill.demo-pill {
+  background: rgba(212, 184, 124, 0.15);
+  color: #D4B87C;
+  border: 1px solid rgba(212, 184, 124, 0.4);
+}
+
+.offline-badge-pill.regular-pill {
+  background: rgba(56, 189, 248, 0.1);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.offline-location-tag {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.offline-card-title {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.offline-card-desc {
+  color: #CBD5E1;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+.offline-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: rgba(6, 17, 29, 0.5);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.offline-meta-col span:first-child {
+  display: block;
+  font-size: 0.68rem;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+.offline-meta-col span:last-child {
+  display: block;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.offline-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  margin-top: auto;
+}
+
+.offline-instructor-tag {
+  font-size: 0.78rem;
+  color: #D4B87C;
+}
+
+.offline-apply-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Unified Learning Journey (From Screen to Orbit)
+   -------------------------------------------------------------------------- */
+.home-journey-section {
+  padding: 80px 0;
+  background: #06111D;
+  position: relative;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.journey-timeline-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  position: relative;
+  margin-top: 48px;
+}
+
+.journey-step-card {
+  background: linear-gradient(180deg, rgba(14, 28, 48, 0.75) 0%, rgba(9, 19, 34, 0.9) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 10px;
+  padding: 24px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.journey-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: var(--egsa-font-mono, monospace);
+}
+
+.journey-step-card:nth-child(1) .journey-step-num,
+.journey-step-card:nth-child(2) .journey-step-num {
+  background: rgba(0, 229, 255, 0.15);
+  color: #00E5FF;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+}
+
+.journey-step-card:nth-child(3) .journey-step-num,
+.journey-step-card:nth-child(4) .journey-step-num {
+  background: rgba(212, 184, 124, 0.15);
+  color: #D4B87C;
+  border: 1px solid rgba(212, 184, 124, 0.4);
+}
+
+.journey-platform-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.journey-step-card:nth-child(1) .journey-platform-pill,
+.journey-step-card:nth-child(2) .journey-platform-pill {
+  background: rgba(0, 229, 255, 0.08);
+  color: #00E5FF;
+}
+
+.journey-step-card:nth-child(3) .journey-platform-pill,
+.journey-step-card:nth-child(4) .journey-platform-pill {
+  background: rgba(212, 184, 124, 0.08);
+  color: #D4B87C;
+}
+
+.journey-step-title {
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.journey-step-desc {
+  color: #CBD5E1;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.journey-step-outcome {
+  background: rgba(6, 17, 29, 0.6);
+  border-left: 2px solid;
+  padding: 8px 10px;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.78rem;
+  color: #94A3B8;
+  line-height: 1.45;
+}
+
+.journey-step-card:nth-child(1) .journey-step-outcome,
+.journey-step-card:nth-child(2) .journey-step-outcome {
+  border-color: #00E5FF;
+}
+
+.journey-step-card:nth-child(3) .journey-step-outcome,
+.journey-step-card:nth-child(4) .journey-step-outcome {
+  border-color: #D4B87C;
+}
+
+/* --------------------------------------------------------------------------
+   6. Recommended Hybrid Pathways
+   -------------------------------------------------------------------------- */
+.home-paths-section {
+  padding: 80px 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(13, 27, 47, 0.7) 0%, rgba(6, 17, 29, 0.98) 75%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.paths-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.path-card {
+  background: linear-gradient(180deg, rgba(14, 28, 48, 0.85) 0%, rgba(8, 17, 32, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.path-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.path-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.1);
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.path-card-title {
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.path-audience-text {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  margin: 0 0 20px;
+}
+
+.path-phases-box {
+  background: rgba(6, 17, 29, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.path-phase-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.path-phase-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.path-phase-label.online { color: #00E5FF; }
+.path-phase-label.offline { color: #D4B87C; }
+
+.path-phase-content {
+  font-size: 0.84rem;
+  color: #CBD5E1;
+  line-height: 1.45;
+}
+
+.path-outcome-box {
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: #E2E8F0;
+  line-height: 1.45;
+}
+
+.path-outcome-box strong {
+  color: #00E5FF;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .hero-telemetry-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .dual-gateway-grid,
+  .recorded-cards-grid,
+  .offline-cards-grid,
+  .journey-timeline-flow,
+  .paths-grid {
+    grid-template-columns: 1fr;
+  }
+  .gateway-card {
+    padding: 24px 20px;
+  }
+  .certs-spotlight-box {
+    padding: 24px 18px;
+  }
+}

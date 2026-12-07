@@ -1,0 +1,90 @@
+import styles from './StatusBadge.module.css';
+import { useI18n } from '../../../../shared/i18n/I18nContext.jsx';
+
+const TONE_MAP = {
+  ACTIVE: 'success',
+  CONFIRMED: 'success',
+  COMPLETED: 'success',
+  PAID: 'success',
+  SUBMITTED: 'info',
+  IN_PROGRESS: 'info',
+  RECORDED: 'info',
+  INITIATED: 'info',
+  MANUAL_REVIEW: 'warning',
+  NEEDS_INFORMATION: 'warning',
+  WAITLISTED: 'warning',
+  DRAFT: 'warning',
+  PENDING: 'warning',
+  PENDING_PAYMENT: 'warning',
+  READINESS_REQUIRED: 'warning',
+  FOUNDATION_RECOMMENDED: 'info',
+  ARCHIVED: 'danger',
+  CANCELLED: 'danger',
+  EXPIRED: 'danger',
+  VOIDED: 'danger',
+  FAILED: 'danger',
+  FAIL: 'danger',
+  PASS: 'success',
+  NO_SHOW: 'danger',
+  INCOMPLETE: 'warning',
+  SCHEDULED: 'info',
+  PRESENT: 'success',
+  ABSENT: 'danger',
+  LATE: 'warning',
+  EXCUSED: 'info',
+  INACTIVE: 'danger',
+  DEACTIVATED: 'danger',
+  ISSUED: 'success',
+  REVOKED: 'danger',
+  APPROVED: 'success',
+  REJECTED: 'danger',
+};
+
+const AR_STATUS_LABELS = {
+  ACTIVE: 'نشط',
+  CONFIRMED: 'مؤكد',
+  COMPLETED: 'مكتمل',
+  PAID: 'مدفوع',
+  SUBMITTED: 'تم الإرسال',
+  IN_PROGRESS: 'قيد التنفيذ',
+  RECORDED: 'مسجل',
+  INITIATED: 'بدأ الإجراء',
+  MANUAL_REVIEW: 'مراجعة يدوية',
+  NEEDS_INFORMATION: 'يتطلب معلومات',
+  WAITLISTED: 'قائمة الانتظار',
+  DRAFT: 'مسودة',
+  PENDING: 'قيد الانتظار',
+  PENDING_PAYMENT: 'بانتظار السداد',
+  READINESS_REQUIRED: 'يتطلب جاهزية',
+  FOUNDATION_RECOMMENDED: 'يُوصى بتأسيسي',
+  ARCHIVED: 'مؤرشف',
+  CANCELLED: 'ملغى',
+  EXPIRED: 'منتهي',
+  VOIDED: 'ملغاة',
+  FAILED: 'فشل',
+  FAIL: 'غير مجتاز',
+  PASS: 'ناجح',
+  NO_SHOW: 'تغيّب',
+  INCOMPLETE: 'غير مكتمل',
+  SCHEDULED: 'مجدول',
+  PRESENT: 'حاضر',
+  ABSENT: 'غائب',
+  LATE: 'متأخر',
+  EXCUSED: 'بعذر',
+  INACTIVE: 'غير نشط',
+  DEACTIVATED: 'معطّل',
+  ISSUED: 'صادرة',
+  REVOKED: 'ملغى الصلاحية',
+  APPROVED: 'معتمد',
+  REJECTED: 'مرفوض',
+};
+
+export default function StatusBadge({ status }) {
+  const { isAr } = useI18n();
+  const normStatus = (status || '').toUpperCase().replace(/\s+/g, '_');
+  const tone = TONE_MAP[normStatus] || TONE_MAP[status] || 'neutral';
+  const label = isAr
+    ? (AR_STATUS_LABELS[normStatus] || (status || '').replace(/_/g, ' '))
+    : (status || '').replace(/_/g, ' ').toLowerCase();
+  return <span className={`${styles.badge} ${styles[tone]}`}>{label}</span>;
+}
